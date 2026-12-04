@@ -10,9 +10,12 @@
   "schedule": ["before 6am on monday"],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 0,
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "labels": ["dependencies"],
   "vulnerabilityAlerts": {
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": ["at any time"],
     "labels": ["dependencies", "security"]
   },

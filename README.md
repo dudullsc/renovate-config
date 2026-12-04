@@ -14,6 +14,7 @@ Para usar num repositório, crie `renovate.json` na raiz:
 ## O que ele faz
 
 - Roda às segundas-feiras antes das 6h (horário de Brasília). Alertas de segurança saem a qualquer hora.
+- Só propõe versões publicadas há pelo menos 3 dias (release quebrada costuma ser corrigida ou retirada nesse prazo). Correções de segurança não esperam.
 - **Minor, patch e digest**: merge automático quando o CI passa.
 - **Major**: abre PR com o label `major` para revisão manual.
 - Bancos de dados (postgres, mongo, minio) nunca são mesclados sozinhos.
