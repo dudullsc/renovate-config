@@ -1,0 +1,79 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset compartilhado dos repositórios pessoais de dudullsc",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "timezone": "America/Sao_Paulo",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "labels": ["dependencies"],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "labels": ["dependencies", "security"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**"
+  ],
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/(^|/)(k8s|base|overlays|apps|manifests|deploy)/.+\\.ya?ml$/",
+      "/(^|/)[^/]*deployment[^/]*\\.ya?ml$/",
+      "/(^|/)statefulset[^/]*\\.ya?ml$/",
+      "/(^|/)cronjob[^/]*\\.ya?ml$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Minor, patch e digest: merge automático quando o CI passa",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Major: sempre PR para revisão manual",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Imagens próprias são publicadas e atualizadas pelo CI de cada repo",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/dudullsc/**",
+        "localhost:32000/**",
+        "placeholder"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Bancos de dados: nunca automerge, nem em minor",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres", "**/postgres", "mongo", "**/mongo", "minio/minio"],
+      "automerge": false,
+      "addLabels": ["database"]
+    },
+    {
+      "description": "Agrupa todas as GitHub Actions num só PR",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    },
+    {
+      "description": "Agrupa devDependencies não-major num só PR",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies (non-major)"
+    }
+  ]
+}
