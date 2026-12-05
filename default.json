@@ -68,6 +68,13 @@
       "addLabels": ["database"]
     },
     {
+      "description": "Runtime (Python, Node, JDK, Gradle) é trocado só com revisão manual, mesmo em minor",
+      "matchDepNames": ["python", "node", "**/python", "**/node", "eclipse-temurin", "gradle"],
+      "matchUpdateTypes": ["minor", "major"],
+      "automerge": false,
+      "addLabels": ["runtime"]
+    },
+    {
       "description": "Agrupa todas as GitHub Actions num só PR",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
