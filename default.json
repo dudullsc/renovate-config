@@ -75,6 +75,11 @@
       "addLabels": ["runtime"]
     },
     {
+      "description": "Android Gradle Plugin e Gradle sobem juntos (o AGP novo exige Gradle novo)",
+      "matchPackageNames": ["com.android.tools.build:gradle", "gradle"],
+      "groupName": "android gradle"
+    },
+    {
       "description": "Agrupa todas as GitHub Actions num só PR",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
