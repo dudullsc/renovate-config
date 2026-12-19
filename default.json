@@ -7,8 +7,10 @@
     ":semanticCommits"
   ],
   "timezone": "America/Sao_Paulo",
-  "schedule": ["before 6am on monday"],
-  "prConcurrentLimit": 5,
+  "schedule": ["* * 1 * *"],
+  "updateNotScheduled": false,
+  "rebaseWhen": "conflicted",
+  "prConcurrentLimit": 3,
   "prHourlyLimit": 0,
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
@@ -21,7 +23,9 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true
+    "automerge": true,
+    "schedule": ["* * 1 * *"],
+    "rebaseWhen": "conflicted"
   },
   "ignorePaths": [
     "**/node_modules/**",
@@ -40,15 +44,17 @@
   },
   "packageRules": [
     {
-      "description": "Minor, patch e digest: merge automático quando o CI passa",
+      "description": "Minor, patch e digest: um PR só por mês, com merge automático quando o CI passa",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "automerge": true
+      "automerge": true,
+      "groupName": "atualizações menores"
     },
     {
-      "description": "Major: sempre PR para revisão manual",
+      "description": "Major: só abre PR depois de marcado na issue Dependency Dashboard",
       "matchUpdateTypes": ["major"],
       "automerge": false,
-      "addLabels": ["major"]
+      "addLabels": ["major"],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Imagens próprias são publicadas e atualizadas pelo CI de cada repo",
@@ -65,14 +71,23 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres", "**/postgres", "mongo", "**/mongo", "minio/minio"],
       "automerge": false,
-      "addLabels": ["database"]
+      "addLabels": ["database"],
+      "groupName": null
     },
     {
       "description": "Runtime (Python, Node, JDK, Gradle) é trocado só com revisão manual, mesmo em minor",
-      "matchDepNames": ["python", "node", "**/python", "**/node", "eclipse-temurin", "gradle"],
+      "matchDepNames": [
+        "python",
+        "node",
+        "**/python",
+        "**/node",
+        "eclipse-temurin",
+        "gradle"
+      ],
       "matchUpdateTypes": ["minor", "major"],
       "automerge": false,
-      "addLabels": ["runtime"]
+      "addLabels": ["runtime"],
+      "groupName": null
     },
     {
       "description": "Android Gradle Plugin e Gradle sobem juntos (o AGP novo exige Gradle novo)",
@@ -83,12 +98,6 @@
       "description": "Agrupa todas as GitHub Actions num só PR",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
-    },
-    {
-      "description": "Agrupa devDependencies não-major num só PR",
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "dev dependencies (non-major)"
     }
   ]
 }
